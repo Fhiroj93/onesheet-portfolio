@@ -400,7 +400,7 @@ h2 {
   }
   .folio nav {
     order: 3;
-    flex-basis: 100%;
+    flex-basis: calc(100% + 20px);
     justify-content: flex-start;
     position: relative;
     margin-inline: -10px;
