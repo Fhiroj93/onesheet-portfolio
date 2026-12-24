@@ -1,0 +1,529 @@
+/* Flyer: everything is cut out of coloured paper with a pair of scissors */
+body {
+  --display: "Gasoek One", "Arial Black", Impact, sans-serif;
+  --gap: clamp(20px, 2.6vw, 40px);
+  overflow-x: clip;
+  font: 500 1.1875rem/1.5 Gabarito, "Trebuchet MS", sans-serif;
+}
+.page {
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 44px);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+/* Nobody cuts straight. Four ways to be a little off. */
+.cut,
+h1 i,
+.scraps li {
+  clip-path: polygon(0.6% 2.5%, 99% 0, 100% 97%, 1.4% 100%);
+}
+.cards > :nth-child(3n + 2),
+.projects > :nth-child(4n + 2) .cut,
+.string > :nth-child(3n + 2) .cut,
+h1 i:nth-child(4n + 2),
+.scraps li:nth-child(4n + 2) {
+  clip-path: polygon(0 0, 98.6% 3%, 100% 100%, 1.8% 96%);
+}
+.cards > :nth-child(3n),
+.projects > :nth-child(4n + 3) .cut,
+.string > :nth-child(3n) .cut,
+h1 i:nth-child(4n + 3),
+.scraps li:nth-child(4n + 3) {
+  clip-path: polygon(1.6% 0, 100% 3.4%, 98.2% 100%, 0 97%);
+}
+.projects > :nth-child(4n) .cut,
+h1 i:nth-child(4n),
+.scraps li:nth-child(4n) {
+  clip-path: polygon(0 4%, 99.2% 0, 98% 96%, 1% 100%);
+}
+
+.folio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  min-height: 72px;
+  font-weight: 600;
+}
+.folio nav {
+  display: flex;
+  flex-wrap: wrap;
+}
+.folio nav a,
+.theme {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+.theme {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+/* The name: one piece of paper for each letter */
+h1 {
+  container-type: inline-size;
+  padding-block: 10px 6px;
+}
+.cuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.02em 0.3em;
+  font-size: min(99cqw / var(--line), 44vh / var(--rows));
+  line-height: 1;
+}
+.word {
+  display: flex;
+}
+h1 i {
+  display: block;
+  padding: 0.09em 0.1em 0.11em;
+  background: var(--a);
+  color: var(--black);
+  font-style: normal;
+  transition: transform 260ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+h1 i:nth-child(odd) {
+  transform: rotate(-2.6deg) translateY(0.03em);
+}
+h1 i:nth-child(even) {
+  transform: rotate(2.2deg) translateY(-0.03em);
+}
+h1 i:nth-child(5n + 2) {
+  background: var(--b);
+}
+h1 i:nth-child(5n + 4) {
+  background: var(--c);
+  color: var(--on);
+}
+h1 i:nth-child(7n + 5) {
+  background: var(--ink);
+  color: light-dark(var(--a), var(--black));
+}
+.word:nth-child(even) i:nth-child(5n + 1) {
+  background: var(--c);
+  color: var(--on);
+}
+.word:nth-child(even) i:nth-child(5n + 4) {
+  background: var(--b);
+  color: var(--black);
+}
+h1 i:hover {
+  transform: translateY(-0.07em) rotate(0deg);
+}
+.hello {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 16px var(--gap);
+  align-items: start;
+  padding-block: 22px clamp(48px, 6vw, 96px);
+}
+.role {
+  justify-self: start;
+  padding: 12px 20px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  clip-path: polygon(0 8%, 98% 0, 100% 90%, 1.5% 100%);
+  transform: rotate(-1.4deg);
+}
+.intro {
+  font-size: clamp(1.6rem, 3vw, 2.7rem);
+  font-weight: 700;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+header > h1:last-child {
+  padding-bottom: clamp(40px, 5vw, 72px);
+}
+
+/* Sections */
+main section {
+  padding-bottom: clamp(56px, 7vw, 112px);
+}
+h2 {
+  margin-bottom: 22px;
+  font-size: clamp(2.8rem, 7vw, 6.4rem);
+  line-height: 0.95;
+}
+.cut {
+  padding: 30px 34px 34px;
+  background: var(--a);
+  color: var(--black);
+  transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.cut:hover {
+  transform: rotate(0deg) !important;
+}
+h3 {
+  font-size: 1.75rem;
+  line-height: 1.08;
+}
+p + p,
+h3 + p,
+.cut h3 + ul,
+.cut p + ul {
+  margin-top: 10px;
+}
+.words {
+  font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+  line-height: 1.42;
+  transform: rotate(-0.6deg);
+}
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+.photo {
+  max-width: 420px;
+  padding: 14px;
+  background: var(--b);
+  clip-path: polygon(3% 0, 100% 2.5%, 97% 100%, 0 96.5%);
+  transform: rotate(-2.4deg);
+}
+
+/* Projects: a picture with a piece of paper stuck over its lower edge */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 80px) var(--gap);
+  align-items: start;
+}
+.projects > article {
+  grid-column: span 6;
+}
+.projects > article:nth-child(4n + 1) {
+  grid-column: span 7;
+}
+.projects > article:nth-child(4n + 2) {
+  grid-column: span 5;
+  margin-top: clamp(0px, 7vw, 110px);
+}
+.projects > article:nth-child(4n + 3) {
+  grid-column: span 5;
+}
+.projects > article:nth-child(4n) {
+  grid-column: span 7;
+}
+.projects > article:only-child,
+.projects > article:nth-child(odd):last-child {
+  grid-column: span 12;
+}
+.projects img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: cover;
+  clip-path: polygon(0 2%, 98.8% 0, 100% 100%, 1.4% 98%);
+}
+.projects figure + .cut {
+  position: relative;
+  margin: -56px 0 0 clamp(16px, 5vw, 72px);
+}
+.projects h3 {
+  font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+}
+.projects > :nth-child(odd) .cut {
+  transform: rotate(-1.1deg);
+}
+.projects > :nth-child(even) .cut {
+  transform: rotate(0.9deg);
+}
+.projects > :nth-child(4n + 2) .cut {
+  background: var(--b);
+}
+.projects > :nth-child(4n + 3) .cut {
+  background: var(--c);
+  color: var(--on);
+}
+.projects > :nth-child(4n) .cut {
+  background: var(--ink);
+  color: light-dark(var(--a), var(--black));
+}
+.result {
+  font-weight: 800;
+}
+.tags {
+  margin-top: 10px;
+}
+.tags li {
+  display: inline;
+}
+.tags li + li::before {
+  content: ", ";
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+/* Time: paper tags on a string */
+.string {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  padding-left: clamp(36px, 7vw, 104px);
+}
+.string::before {
+  content: "";
+  position: absolute;
+  inset-block: -14px;
+  left: 12px;
+  border-left: 4px solid var(--ink);
+}
+.string > li {
+  position: relative;
+}
+.string > li::before {
+  content: "";
+  position: absolute;
+  top: 44px;
+  left: calc(clamp(36px, 7vw, 104px) * -1 + 14px);
+  width: calc(clamp(36px, 7vw, 104px) + 8px);
+  border-top: 4px solid var(--ink);
+}
+.string .cut {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-left: 62px;
+  background: radial-gradient(circle at 30px 46px, var(--paper) 0 9px, transparent 10px), var(--a);
+}
+.string > :nth-child(odd) .cut {
+  transform: rotate(-0.7deg);
+}
+.string > :nth-child(even) .cut {
+  background: radial-gradient(circle at 30px 46px, var(--paper) 0 9px, transparent 10px), var(--b);
+  transform: rotate(0.8deg);
+}
+.dates {
+  margin-bottom: 4px;
+  font-weight: 800;
+}
+.string ul {
+  max-width: 40em;
+}
+.string ul li {
+  position: relative;
+  padding-left: 22px;
+}
+.string ul li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: currentColor;
+  transform: rotate(12deg);
+}
+
+/* Skills: scraps of paper */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 30px var(--gap);
+}
+.scraps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.scraps li {
+  padding: 9px 17px 11px;
+  background: var(--a);
+  color: var(--black);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.scraps li:nth-child(odd) {
+  transform: rotate(-1.6deg);
+}
+.scraps li:nth-child(3n + 2) {
+  background: var(--b);
+  transform: rotate(1.8deg);
+}
+.scraps li:nth-child(5n + 4) {
+  background: var(--c);
+  color: var(--on);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--gap);
+}
+.cards > :nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+.cards > :nth-child(even) {
+  background: var(--c);
+  color: var(--on);
+  transform: rotate(0.9deg);
+}
+
+/* Contact, with strips to tear off */
+#contact {
+  padding-top: clamp(28px, 4vw, 56px);
+  background: var(--a);
+  color: var(--black);
+  /* The upper edge is cut by hand as well. */
+  clip-path: polygon(0 22px, 34% 6px, 67% 20px, 100% 0, 100% 100%, 0 100%);
+}
+#contact .page {
+  container-type: inline-size;
+}
+#contact h2 {
+  margin-bottom: 8px;
+}
+.email {
+  font: 400 min(100cqw / var(--line), 7rem) / 1.15 var(--display);
+  white-space: nowrap;
+}
+.email a {
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.14em;
+}
+#contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+  margin-top: 12px;
+}
+#contact ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.strips {
+  display: flex;
+  height: 290px;
+  margin-top: 34px;
+  overflow: hidden;
+  border-top: 2px dashed var(--black);
+  background: var(--paper);
+  color: var(--black);
+  text-decoration: none;
+}
+.strips span {
+  flex: 1 0 64px;
+  height: 262px;
+  padding: 18px 0;
+  overflow: hidden;
+  background: var(--a);
+  border-right: 2px dashed var(--black);
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  display: grid;
+  align-content: center;
+  transform-origin: 50% 0;
+  transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.strips span:nth-child(3n + 1) {
+  height: 268px;
+}
+/* Somebody was here before you. */
+.strips span:nth-child(5) {
+  height: 13px;
+  padding: 0;
+  color: transparent;
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 78% 90%, 52% 45%, 24% 100%, 0 60%);
+}
+.strips span:hover {
+  transform: translateY(12px) rotate(1.6deg);
+}
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 28px;
+  padding-block: 18px 26px;
+}
+.end p {
+  margin: 0;
+}
+
+@media (min-width: 761px) {
+  .about:has(.photo) {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+  .photo + .cut {
+    margin-left: -34px;
+  }
+}
+@media (max-width: 760px) {
+  .folio {
+    flex-wrap: wrap;
+    padding-top: 8px;
+  }
+  .folio > p {
+    flex: 1;
+  }
+  .folio nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-inline: -10px;
+  }
+  .cuts {
+    font-size: min(98cqw / var(--longest), 34vw);
+  }
+  .hello {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .projects > article:nth-child(n) {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .cut {
+    padding: 24px 22px 28px;
+  }
+  .projects figure + .cut {
+    margin: -30px 0 0 14px;
+  }
+}
+@media print {
+  /* The page stays white, but the cut pieces keep their colours, because some of them carry white words. */
+  h1 i,
+  .cut,
+  .role,
+  .scraps li {
+    print-color-adjust: exact;
+  }
+  /* A turned piece at the top of a page would show one corner at the end of the page before. */
+  .cut,
+  .cards > * {
+    transform: none !important;
+  }
+  .strips {
+    display: none;
+  }
+}

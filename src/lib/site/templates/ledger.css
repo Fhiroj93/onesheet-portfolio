@@ -1,0 +1,447 @@
+/* Printout: striped paper with holes at both edges. Every line of text stands on the same 28 pixel grid. */
+body {
+  --row: 28px;
+  --strip: clamp(16px, 3.4vw, 46px);
+  --edge: clamp(14px, 2.4vw, 36px);
+  background: var(--desk);
+  font: 500 1.125rem/28px "Sofia Sans Semi Condensed", "Arial Narrow", Arial, sans-serif;
+}
+.printout {
+  position: relative;
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: calc(var(--strip) + var(--edge));
+  background: repeating-linear-gradient(var(--paper) 0 calc(var(--row) * 2), var(--band) 0 calc(var(--row) * 4));
+}
+/* The edges with the holes, and the line where they tear off */
+.printout::before,
+.printout::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--strip);
+  border-right: 2px dashed var(--quiet);
+  background: radial-gradient(circle, var(--desk) 0 min(7px, 24%), transparent calc(min(7px, 24%) + 0.7px)) 0 0 / 100% calc(var(--row) * 2);
+}
+.printout::after {
+  left: auto;
+  right: 0;
+  border-right: 0;
+  border-left: 2px dashed var(--quiet);
+}
+h1,
+h2,
+h3 {
+  font-family: "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+  font-weight: 800;
+}
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  color: var(--mark);
+}
+.folio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  min-height: calc(var(--row) * 2);
+}
+.folio p {
+  display: flex;
+}
+.folio nav {
+  display: flex;
+  flex-wrap: wrap;
+}
+.folio nav a,
+.folio p a,
+.theme {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding-inline: 10px;
+}
+.theme {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.name {
+  container-type: inline-size;
+}
+h1 {
+  /* The height is rounded to whole rows, so the lines below still stand on the grid. */
+  --size: min(100cqw / var(--line), 62vh);
+  height: round(up, calc(var(--size) * 0.96), calc(var(--row) * 2));
+  font-size: var(--size);
+  line-height: 0.96;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+.lines {
+  max-width: 44em;
+  padding-bottom: calc(var(--row) * 2);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+.role {
+  font-weight: 800;
+}
+section,
+.totals {
+  padding-bottom: calc(var(--row) * 2);
+}
+h2 {
+  /* Any number of lines, and still whole rows: what the space above adds, the margin takes back. */
+  margin-bottom: -5px;
+  padding-top: 5px;
+  background: linear-gradient(currentColor 0 0) 0 calc(100% - 5px) / 100% 3px no-repeat;
+  font-size: 3rem;
+  line-height: 56px;
+}
+
+/* About */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--row);
+  padding-top: var(--row);
+}
+.about > img + div {
+  align-self: start;
+}
+.about > div {
+  max-width: 42em;
+  font-size: 1.25rem;
+}
+.about img {
+  width: 252px;
+  height: 308px;
+  object-fit: cover;
+}
+p + p {
+  margin-top: var(--row);
+}
+
+/* Projects */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  padding-block: calc(var(--row) / 2) 0;
+  margin-bottom: calc(var(--row) / 2);
+}
+.filter button {
+  min-height: 56px;
+  padding-inline: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.filter [aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: var(--row) 24px var(--row) 0;
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  padding-block: 0;
+  height: var(--row);
+  color: var(--quiet);
+  font-weight: 700;
+}
+tbody tr {
+  /* A line that takes no room, or the grid would shift by a pixel with every row. */
+  box-shadow: 0 1px 0 var(--quiet);
+}
+tbody tr:hover {
+  background: color-mix(in srgb, var(--mark) 12%, transparent);
+}
+tbody th {
+  width: 24%;
+  font: 800 2.4rem/28px "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+}
+.year {
+  width: 5rem;
+  font-weight: 800;
+}
+.made {
+  width: 17%;
+}
+.shot {
+  width: 240px;
+  padding-right: 0;
+}
+.shot img {
+  width: 240px;
+  height: 140px;
+  object-fit: cover;
+}
+td .result {
+  margin-top: 0;
+  color: var(--mark);
+  font-weight: 700;
+}
+td p:not(.result) + p:not(.result) {
+  margin-top: var(--row);
+}
+.links {
+  display: flex;
+  gap: 0 20px;
+  margin-top: 0;
+  font: 700 1.125rem/28px "Sofia Sans Semi Condensed", "Arial Narrow", sans-serif;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+}
+
+/* Time, drawn to scale */
+.axis,
+.chart > li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 32px;
+}
+.axis {
+  height: var(--row);
+  color: var(--quiet);
+  font-weight: 700;
+}
+.axis > div {
+  position: relative;
+  grid-column: 2;
+}
+.axis span {
+  position: absolute;
+  left: calc(var(--at) + 5px);
+}
+.chart > li {
+  box-shadow: 0 1px 0 var(--quiet);
+}
+.entry {
+  padding-block: var(--row);
+}
+.entry h3 {
+  font-size: 2.1rem;
+  line-height: 28px;
+}
+.entry ul {
+  margin-top: 0;
+}
+.entry li {
+  position: relative;
+  padding-left: 18px;
+}
+.entry li::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 0;
+  width: 9px;
+  height: 2px;
+  background: var(--mark);
+}
+.time {
+  position: relative;
+  min-height: calc(var(--row) * 4);
+  padding-top: var(--row);
+  background: repeating-linear-gradient(90deg, var(--quiet) 0 1px, transparent 1px calc(100% / var(--years)));
+}
+.time p {
+  position: absolute;
+  left: calc(var(--at) + 5px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.time p.right {
+  left: auto;
+  right: var(--at);
+}
+.bar {
+  position: absolute;
+  top: calc(var(--row) * 2);
+  left: var(--at);
+  width: max(4px, var(--long));
+  height: var(--row);
+  background: var(--bar);
+}
+#education .bar {
+  background: repeating-linear-gradient(135deg, var(--bar) 0 4px, transparent 4px 8px);
+  box-shadow: inset 0 0 0 2px var(--bar);
+}
+
+/* Lists */
+.list > * {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) auto;
+  column-gap: 32px;
+  padding-block: calc(var(--row) / 2);
+  box-shadow: 0 1px 0 var(--quiet);
+}
+.list dt,
+.list h3 {
+  font: 800 1.9rem/28px "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+}
+.list p {
+  margin: 0;
+}
+.count {
+  font-weight: 800;
+}
+
+/* The sum at the end, with two lines under it as in every account book */
+.totals {
+  display: grid;
+  justify-content: end;
+}
+.totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 64px;
+}
+.totals dd {
+  font-weight: 800;
+}
+.totals::after {
+  content: "";
+  height: var(--row);
+  border-top: 5px double var(--mark);
+}
+
+/* Contact */
+.email {
+  --size: min(100cqw / var(--line), 9rem);
+  height: round(up, calc(var(--size) * 1.1), var(--row));
+  font: 800 var(--size) / 1.1 "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+  white-space: nowrap;
+}
+.email a {
+  text-decoration: none;
+}
+.ways a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  margin-block: -14px;
+}
+
+@media (min-width: 761px) {
+  .about:has(img) {
+    grid-template-columns: 252px minmax(0, 1fr);
+    column-gap: 40px;
+  }
+}
+@media (max-width: 1000px) {
+  .folio {
+    flex-wrap: wrap;
+  }
+  .folio > p:first-child {
+    flex: 1;
+  }
+  .folio nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-inline: -10px;
+  }
+  /* The table becomes a list. */
+  table,
+  tbody,
+  tr,
+  th,
+  td {
+    display: block;
+    width: auto !important;
+  }
+  thead {
+    display: none;
+  }
+  tbody tr {
+    padding-block: var(--row);
+  }
+  tbody th,
+  tbody td {
+    padding: 0;
+  }
+  tbody th {
+    margin-bottom: 0;
+  }
+  .made {
+    color: var(--quiet);
+  }
+  .shot img {
+    width: 100%;
+    height: calc(var(--row) * 8);
+    margin-top: var(--row);
+  }
+}
+@media (max-width: 760px) {
+  h1 {
+    --size: min(100cqw / var(--longest), 66vw);
+    height: auto;
+    line-height: 0.84;
+    padding-block: 10px 18px;
+    white-space: normal;
+  }
+  .axis,
+  .chart > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .axis > div {
+    grid-column: 1;
+  }
+  .entry {
+    padding-bottom: 0;
+  }
+  .list > * {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list .count[aria-hidden] {
+    display: none;
+  }
+}
+@media print {
+  body,
+  .printout {
+    background: none;
+    padding: 0;
+  }
+  .printout::before,
+  .printout::after,
+  .filter {
+    display: none;
+  }
+  .shot img {
+    width: 48%;
+    height: calc(var(--row) * 5);
+  }
+  .axis {
+    break-after: avoid;
+  }
+  .totals {
+    break-inside: avoid;
+  }
+  /* A heading beside its text has nothing below it to stay with. */
+  .list h3 {
+    break-after: auto;
+  }
+  /* The lines and the bars are backgrounds, which browsers leave out unless they are asked. */
+  h2,
+  .bar {
+    print-color-adjust: exact;
+  }
+}

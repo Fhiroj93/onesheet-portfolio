@@ -1,0 +1,492 @@
+/* Broadsheet: the front page of a newspaper */
+body {
+  --display: "Libre Caslon Condensed", "Bodoni 72", Georgia, serif;
+  --text: "Libre Caslon Text", Georgia, serif;
+  --rule: 1px solid var(--ink);
+  /* A thick line and a thin one, as over every part of an old newspaper. */
+  --head: linear-gradient(var(--ink) 0 5px, transparent 5px 8px, var(--ink) 8px 9px) top / 100% 9px no-repeat;
+  --gutter: clamp(28px, 3.4vw, 48px);
+  font: 400 1.0625rem/1.56 var(--text);
+}
+.page {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 44px);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  text-wrap: balance;
+}
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  color: var(--spot);
+  text-decoration-thickness: 2px;
+}
+
+/* Top of the page */
+.folio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 28px;
+  min-height: 56px;
+  border-bottom: var(--rule);
+}
+.folio nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.folio nav a,
+.theme {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 10px;
+}
+.folio nav a {
+  text-decoration: none;
+}
+.folio nav a:hover {
+  text-decoration: underline;
+}
+.theme {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.masthead {
+  container-type: inline-size;
+  padding-block: clamp(14px, 2.2vw, 30px) clamp(8px, 1.2vw, 18px);
+}
+/* Letters such as g and y hang below the line and need more air. */
+.masthead.low h1 {
+  margin-bottom: 0.09em;
+}
+h1 {
+  font-size: min(100cqw / var(--line), 46vh);
+  line-height: 0.92;
+  text-align: center;
+  white-space: nowrap;
+}
+.strap {
+  padding: 24px 0 22px;
+  background: var(--head);
+  font: 400 clamp(1.35rem, 2.1vw, 1.9rem) / 1.24 var(--display);
+  text-align: center;
+  text-wrap: balance;
+}
+.strap .role {
+  font-weight: 700;
+}
+
+/* The lead story, with About beside it */
+.front {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  column-gap: var(--gutter);
+  padding-block: 26px var(--gutter);
+  border-top: var(--rule);
+}
+.front.alone {
+  grid-template-columns: minmax(0, 1fr);
+}
+.lead h2 {
+  /* The lines are set tight, so letters such as g and y need room above the text that follows. */
+  padding-bottom: 0.11em;
+  line-height: 0.88;
+  letter-spacing: -0.012em;
+}
+.lead h2.short {
+  font-size: clamp(4.5rem, 13.5vw, 13rem);
+}
+.lead h2.medium {
+  font-size: clamp(3.25rem, 7.6vw, 7.4rem);
+}
+.lead h2.long {
+  font-size: clamp(2.6rem, 5.2vw, 5rem);
+  line-height: 0.95;
+}
+.lead figure {
+  margin-top: 26px;
+}
+figure {
+  /* Photographs are printed with the same black ink as the text. Colour appears under the pointer. */
+  background: var(--plate);
+  isolation: isolate;
+}
+figure img {
+  width: 100%;
+  filter: grayscale(1) contrast(1.12);
+  mix-blend-mode: multiply;
+  transition: filter 400ms;
+}
+figure:hover img {
+  filter: none;
+  mix-blend-mode: normal;
+}
+.lead img {
+  max-height: 72vh;
+  object-fit: cover;
+}
+.lead-text {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+  gap: 18px var(--gutter);
+  margin-top: 24px;
+}
+.deck {
+  font: 400 1.6rem/1.18 var(--display);
+  text-wrap: balance;
+}
+.lead .deck {
+  font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+}
+p + p {
+  margin-top: 0.7em;
+}
+.tags {
+  margin-top: 10px;
+  color: var(--quiet);
+}
+.tags li {
+  display: inline;
+}
+.tags li + li::before {
+  content: ", ";
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+}
+p + .links,
+.tags + .links {
+  margin-top: 6px;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 700 1.35rem/1 var(--display);
+}
+.beside {
+  position: relative;
+}
+.beside::before,
+.columns > section::before,
+.story::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--gutter) / -2);
+  border-left: var(--rule);
+}
+.beside section + section {
+  margin-top: 28px;
+  padding-top: 24px;
+  background: var(--head);
+}
+.alone .beside::before {
+  display: none;
+}
+.beside figure {
+  margin-bottom: 24px;
+}
+h2 {
+  font-size: 2rem;
+  line-height: 1.05;
+}
+.beside h2 {
+  padding-bottom: 14px;
+}
+.opening > p:first-child::first-letter {
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  font: 700 5.1em/0.7 var(--display);
+}
+.alone .opening {
+  columns: 340px;
+  column-gap: var(--gutter);
+}
+
+/* The other projects */
+.inside > h2,
+.columns h2 {
+  padding: 24px 0 14px;
+  background: var(--head);
+}
+.inside {
+  padding-bottom: var(--gutter);
+}
+.stories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  overflow: clip;
+}
+.story {
+  position: relative;
+}
+.story figure {
+  margin-bottom: 16px;
+}
+.story img {
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.story h3 {
+  margin-bottom: 10px;
+  font-size: clamp(2.2rem, 3.1vw, 3rem);
+  line-height: 0.95;
+}
+.story .deck {
+  margin-top: 0.6em;
+}
+/* No holes in the last row: the first story takes the space that is left. */
+@media (min-width: 1001px) {
+  .rest-1 > .story:first-child {
+    grid-column: span 3;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--gutter);
+  }
+  .rest-1 > .story:first-child > div:only-child {
+    grid-column: span 2;
+  }
+  .rest-1 > .story:first-child h3,
+  .rest-2 > .story:first-child h3 {
+    font-size: clamp(3rem, 5.4vw, 5.2rem);
+  }
+  .rest-2 > .story:first-child {
+    grid-column: span 2;
+  }
+}
+
+/* Everything else, in columns */
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gutter);
+  padding-bottom: var(--gutter);
+  overflow: clip;
+}
+.columns > section {
+  position: relative;
+}
+.span-2 {
+  grid-column: span 2;
+}
+.span-3 {
+  grid-column: span 3;
+}
+.columns h3 {
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.columns .deck {
+  margin-top: 2px;
+  font-size: 1.35rem;
+  color: var(--quiet);
+}
+.columns ol > li,
+.columns .notes > li,
+.skills > div {
+  padding-block: 14px;
+  border-top: var(--rule);
+}
+.columns ol > li:first-child,
+.columns .notes > li:first-child,
+.skills > div:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.date {
+  color: var(--quiet);
+}
+.span-2 .jobs > li,
+.span-3 .jobs > li {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  column-gap: 24px;
+}
+.span-2 .date,
+.span-3 .date {
+  padding-top: 3px;
+}
+.points {
+  margin-top: 8px;
+}
+.points li + li {
+  margin-top: 6px;
+}
+.skills dt {
+  font: 700 1.6rem/1.1 var(--display);
+}
+.span-3 > .plain,
+.span-2 > .plain {
+  columns: 320px;
+  column-gap: var(--gutter);
+}
+
+/* Contact, like a small advertisement with a frame */
+.classified {
+  container-type: inline-size;
+  margin-bottom: 20px;
+  padding: 26px clamp(16px, 3vw, 40px) 24px;
+  border: 3px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -9px;
+  text-align: center;
+}
+.email {
+  font: 700 min(100cqw / var(--line), 7.5rem) / 1.1 var(--display);
+  white-space: nowrap;
+}
+.email a {
+  text-decoration: none;
+}
+.email a:hover {
+  text-decoration: underline;
+}
+.classified ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 34px;
+  margin-top: 8px;
+}
+.classified li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: 400 1.6rem/1 var(--display);
+}
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 28px;
+  padding-bottom: 28px;
+}
+.colophon p {
+  margin: 0;
+}
+
+@media (max-width: 1000px) {
+  .stories,
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .odd > .story:first-child,
+  .span-2,
+  .span-3 {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 760px) {
+  .folio {
+    flex-wrap: wrap;
+    padding-block: 6px;
+  }
+  .folio > p {
+    flex: 1;
+  }
+  .folio nav {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    position: relative;
+    margin-inline: -10px;
+  }
+  /* The links reach 10px further out than the text. The line above them does not. */
+  .folio nav::before {
+    position: absolute;
+    inset: 0 10px auto;
+    border-top: var(--rule);
+    content: "";
+  }
+  h1 {
+    font-size: min(100cqw / var(--longest), 36vw);
+    line-height: 0.94;
+    white-space: normal;
+  }
+  .strap {
+    text-align: left;
+  }
+  .front,
+  .lead-text,
+  .stories,
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .odd > .story:first-child,
+  .span-2,
+  .span-3 {
+    grid-column: auto;
+  }
+  .beside {
+    margin-top: var(--gutter);
+    padding-top: 24px;
+    background: var(--head);
+  }
+  .beside::before {
+    display: none;
+  }
+  .span-2 .jobs > li,
+  .span-3 .jobs > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  body {
+    font-size: 10pt;
+  }
+  /* The lead story fills the first sheet of paper. The photo, About and the skills follow side by side. */
+  .front {
+    display: block;
+  }
+  .lead {
+    break-inside: auto;
+  }
+  .lead h2 {
+    font-size: 40pt !important;
+  }
+  .lead img {
+    height: 76mm;
+  }
+  .beside {
+    display: flex;
+    align-items: start;
+    gap: var(--gutter);
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: var(--rule);
+    break-inside: avoid;
+  }
+  .beside::before {
+    display: none;
+  }
+  .beside > * {
+    flex: 1;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+  }
+  .story img {
+    aspect-ratio: auto;
+    height: 48mm;
+  }
+  /* Browsers leave out backgrounds, and these are the lines over the headings. */
+  .strap,
+  .inside > h2,
+  .columns h2 {
+    print-color-adjust: exact;
+  }
+}

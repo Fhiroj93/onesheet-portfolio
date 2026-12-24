@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "./styles/press.css";
+@import "./styles/controls.css";
+@import "./styles/studio.css";
+@import "./styles/wall.css";
+
+/* The theme is a data attribute on <html>, set before the first paint. See src/lib/theme.ts */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@font-face {
+  font-family: "Rozha One";
+  src: url("/fonts/rozha-one.woff2") format("woff2");
+  font-display: swap;
+}
+/* Loaded only when somebody types a name in Devanagari. */
+@font-face {
+  font-family: "Rozha One";
+  src: url("/fonts/rozha-one-devanagari.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("/fonts/familjen-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Three inks and white paper. Everything else is a lighter or darker shade of them. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #1f1030;
+  --color-ink-deep: #150a22;
+  --color-ink-soft: #4a3768;
+  --color-lilac: #c9b8ff;
+  --color-lilac-pale: #e9e2ff;
+  --color-tomato: #ff5233;
+  --color-tomato-pale: #ffd9d0;
+  --color-wall: var(--wall);
+  --color-on-wall: var(--on-wall);
+  --color-sheet: var(--sheet);
+  --color-on-sheet: var(--on-sheet);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --font-display: "Rozha One", Georgia, serif;
+  --font-sans: "Familjen Grotesk", "Trebuchet MS", sans-serif;
+  --breakpoint-xs: 30rem;
+}
+
+:root {
+  --wall: #c9b8ff;
+  --on-wall: #1f1030;
+  --sheet: #ffffff;
+  --on-sheet: #1f1030;
+  /* Quiet text on a sheet, and the lines on it. */
+  --soft: #5a4777;
+  --line: #1f1030;
+  --bar: #ff5233;
+  --bed: #1a0d29;
+}
+[data-theme="dark"] {
+  --wall: #1f1030;
+  --on-wall: #efe9ff;
+  --sheet: #2b1842;
+  --on-sheet: #efe9ff;
+  --soft: #bfaee8;
+  --line: #c9b8ff;
+  --bar: #c9b8ff;
+  --bed: #12071d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--wall);
+    color: var(--on-wall);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.53;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: default;
+  }
+  ::selection {
+    background: #ff5233;
+    color: #1f1030;
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* The new theme is rolled on from left to right, like ink. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* The typefaces of the four designs, for the choice of designs. They load only where they are used. */
+@font-face {
+  font-family: "Libre Caslon Condensed";
+  src: url("/fonts/libre-caslon-condensed.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Archivo;
+  src: url("/fonts/archivo.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sofia Sans Extra Condensed";
+  src: url("/fonts/sofia-sans-extra-condensed.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gasoek One";
+  src: url("/fonts/gasoek-one.woff2") format("woff2");
+  font-display: swap;
+}
